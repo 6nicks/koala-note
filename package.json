@@ -1,0 +1,27 @@
+{
+  "name": "note-app-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "pnpm --filter node-app dev",
+    "build": "pnpm --filter node-app build && pnpm --filter note-ui build",
+    "build:ui": "pnpm --filter note-ui build",
+    "build:app": "pnpm --filter node-app build",
+    "start": "pnpm --filter node-app start",
+    "lint": "pnpm --filter note-ui lint && pnpm --filter node-app lint",
+    "clean": "pnpm --filter note-ui clean && pnpm --filter node-app clean"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.0.10",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
